@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>國小國語六上 第十一課《下午茶風波》動畫與 20 題互動測驗</title>
+    <style>
+      :root {
+        --bg: #faf3e8;
+        --card: #ffffff;
+        --navy: #1f2d42;
+        --pine: #2f5d50;
+        --amber: #d97736;
+        --amber-dark: #b35b20;
+        --ink: #2c241e;
+        --muted: #6c5e53;
+        --ok-bg: #e7f6ec;
+        --ok-bd: #2a854b;
+        --err-bg: #fdeceb;
+        --err-bd: #c93b32;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+        line-height: 1.6;
+      }
+      header {
+        background: linear-gradient(135deg, #21453b 0%, #2f5d50 100%);
+        color: #faf3e8;
+        padding: 36px 20px 44px;
+        text-align: center;
+        border-bottom: 6px solid var(--amber);
+      }
+      .badge {
+        display: inline-block;
+        background: var(--amber);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 5px 16px;
+        border-radius: 999px;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+      header h1 {
+        margin: 6px 0 8px;
+        font-size: clamp(26px, 4vw, 40px);
+        letter-spacing: 2px;
+      }
+      header p {
+        margin: 0;
+        color: #f3d5a5;
+        font-size: 16px;
+      }
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 18px 64px;
+      }
+      .panel {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(44, 36, 30, 0.08);
+        margin-bottom: 28px;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0 0 16px;
+      }
+      .section-title h2 {
+        margin: 0;
+        font-size: 22px;
+        color: var(--pine);
+      }
+      .video-box {
+        background: #0f1724;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .takeaways {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .takeaway-card {
+        background: #fff9f0;
+        border: 1.5px solid #edd9be;
+        border-radius: 14px;
+        padding: 14px 16px;
+      }
+      .takeaway-card strong {
+        display: block;
+        color: var(--amber-dark);
+        margin-bottom: 4px;
+        font-size: 15px;
+      }
+      .takeaway-card span {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .cta-row {
+        text-align: center;
+        margin-top: 18px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 28px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+        text-decoration: none;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: var(--amber);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--amber-dark);
+      }
+      .btn-secondary {
+        background: var(--pine);
+        color: #fff;
+      }
+      .btn-outline {
+        background: #fff;
+        color: var(--navy);
+        border: 2px solid #d5c7b4;
+      }
+      .progress-bar-wrap {
+        background: #efe5d6;
+        border-radius: 999px;
+        height: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      .progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--pine), var(--amber));
+        transition: width 0.25s ease;
+      }
+      .quiz-status {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .q-card {
+        border: 2px solid #efe5d6;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 18px;
+        background: #fffdf9;
+        transition: border-color 0.2s ease, background 0.2s ease;
+      }
+      .q-card.is-correct {
+        border-color: var(--ok-bd);
+        background: var(--ok-bg);
+      }
+      .q-card.is-wrong {
+        border-color: var(--err-bd);
+        background: var(--err-bg);
+      }
+      .q-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .q-num {
+        background: var(--navy);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 3px 11px;
+        border-radius: 999px;
+      }
+      .q-cat {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #f3e4cd;
+        color: #8c4a1e;
+      }
+      .q-cat.cat-char {
+        background: #dfece8;
+        color: var(--pine);
+      }
+      .q-prompt {
+        font-size: 17px;
+        font-weight: 700;
+        margin: 0 0 14px;
+      }
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 10px;
+      }
+      .opt-btn {
+        text-align: left;
+        background: #fff;
+        border: 2px solid #e4d8c8;
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-size: 15px;
+        color: var(--ink);
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
+      }
+      .opt-btn:hover:not(:disabled) {
+        border-color: var(--amber);
+        background: #fff7ec;
+      }
+      .opt-btn.selected {
+        border-color: var(--navy);
+        background: #eef3fa;
+        font-weight: 700;
+      }
+      .opt-btn.opt-correct {
+        border-color: var(--ok-bd);
+        background: #d3f0dc;
+        color: #16522c;
+        font-weight: 700;
+      }
+      .opt-btn.opt-wrong {
+        border-color: var(--err-bd);
+        background: #fad4d1;
+        color: #8c1f18;
+      }
+      .opt-btn:disabled {
+        cursor: default;
+      }
+      .q-explain {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.8);
+        font-size: 14px;
+        color: #3a3028;
+        display: none;
+      }
+      .q-explain.show {
+        display: block;
+      }
+      .score-banner {
+        display: none;
+        background: linear-gradient(135deg, #2f5d50 0%, #1f2d42 100%);
+        color: #faf3e8;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 22px;
+        text-align: center;
+      }
+      .score-banner.show {
+        display: block;
+      }
+      .score-big {
+        font-size: 48px;
+        font-weight: 800;
+        color: #ffd180;
+        margin: 4px 0;
+      }
+      .score-sub {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin: 10px 0 16px;
+        font-size: 15px;
+      }
+      .quiz-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding-bottom: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="badge">國小國語六上・第十一課</div>
+      <h1>《下午茶風波》動畫故事與 20 題挑戰</h1>
+      <p>改寫自露西．莫德．蒙哥馬利《綠屋的安妮》｜先看動畫，再完成課後自我評量</p>
+    </header>
+
+    <main class="container">
+      <section class="panel" id="video-section">
+        <div class="section-title">
+          <h2>一、兩分鐘課文故事與大意動畫</h2>
+          <span style="font-size: 14px; color: var(--muted)">片長約 2 分鐘・建議開啟聲音觀看</span>
+        </div>
+        <div class="video-box">
+          <video id="lesson-video" controls preload="metadata" playsinline>
+            <source src="./video.mp4" type="video/mp4" />
+            您的瀏覽器不支援影片播放，請改用新版 Chrome、Edge 或 Safari。
+          </video>
+        </div>
+        <div class="takeaways">
+          <div class="takeaway-card">
+            <strong>故事脈絡</strong>
+            <span>誤飲葡萄酒遭禁來往 ➔ 寒風道歉與話別 ➔ 寒冬救蜜妮而和好如初。</span>
+          </div>
+          <div class="takeaway-card">
+            <strong>寫作亮點</strong>
+            <span>善用「雙重衝突」製造懸念，突顯安妮的真誠、勇氣與善良。</span>
+          </div>
+          <div class="takeaway-card">
+            <strong>核心含義</strong>
+            <span>勇於承擔過錯，真誠的善行能化解誤會，珍貴友誼值得用心守護。</span>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a href="#quiz-section" class="btn btn-primary">看完了，開始挑戰 20 題測驗 ↓</a>
+        </div>
+      </section>
+
+      <section class="panel" id="quiz-section">
+        <div class="section-title">
+          <h2>二、課後 20 題線上測驗（滿分 100 分）</h2>
+          <span class="quiz-status" id="progress-text">已作答 0 / 20 題</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="score-banner" id="score-banner">
+          <div style="font-size: 16px; font-weight: 700">測驗完成！您的總成績為</div>
+          <div class="score-big" id="score-number">0 分</div>
+          <div class="score-sub" id="score-breakdown"></div>
+          <div id="score-comment" style="font-size: 16px; color: #f3e4cd; margin-bottom: 14px"></div>
+          <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap">
+            <button type="button" class="btn btn-outline" id="toggle-wrong-btn">只看錯題</button>
+            <button type="button" class="btn btn-primary" id="retry-btn">重新挑戰一次</button>
+          </div>
+        </div>
+
+        <div id="quiz-list"></div>
+
+        <div class="quiz-actions" id="submit-wrap">
+          <button type="button" class="btn btn-secondary" id="submit-btn">送出批改看分數</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>國小國語六上 第十一課《下午茶風波》互動學習網頁</footer>
+
+    <script>
+      const QUESTIONS = [
+        {
+          id: 1,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "本課《下午茶風波》改寫自加拿大作家露西．莫德．蒙哥馬利的哪一部代表作？",
+          options: ["《小婦人》", "《綠屋的安妮》", "《湯姆歷險記》", "《祕密花園》"],
+          ans: 1,
+          explain: "課文便利貼介紹：本課改寫自《綠屋的安妮》（又譯《清秀佳人》）。",
+        },
+        {
+          id: 2,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "綠屋的年邁兄妹馬修和瑪麗亞原本想領養幫忙農事的男孩，最後卻意外收養了誰？",
+          options: ["戴安娜", "蜜妮", "安妮", "史賓賽夫人"],
+          ans: 2,
+          explain: "馬修到車站接人時才發現送來的是女孩安妮，後來安妮成為兄妹生命中不可或缺的存在。",
+        },
+        {
+          id: 3,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "在楓紅層層的十月，安妮正式邀請誰到綠屋家裡喝下午茶？",
+          options: ["戴安娜", "蜜妮", "巴利夫人", "瑪麗亞"],
+          ans: 0,
+          explain: "安妮在鎮上結識摯友戴安娜，並搬出所有點心與果汁招待她。",
+        },
+        {
+          id: 4,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "戴安娜喝到第三杯「草莓汁」後，發生了什麼狀況？",
+          options: [
+            "覺得太甜而吐出來",
+            "手扶前額說頭暈、地面在旋轉，搖晃堅持回家",
+            "開心地大聲唱歌",
+            "覺得味道太淡想再加糖",
+          ],
+          ans: 1,
+          explain: "戴安娜喝到第三杯後頭暈站不穩，蛋糕點心一口也沒吃就堅持要回家。",
+        },
+        {
+          id: 5,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "為什麼戴安娜會被「灌醉」？真正的原因是什麼？",
+          options: [
+            "安妮故意捉弄戴安娜",
+            "草莓汁放到過期發酵了",
+            "瑪麗亞講錯草莓汁位置，安妮誤拿了葡萄酒",
+            "戴安娜自己帶酒來喝",
+          ],
+          ans: 2,
+          explain: "瑪麗亞到客廳查看才發現，架子上那瓶不是草莓汁，而是她釀的葡萄酒，她跟安妮講錯位置了。",
+        },
+        {
+          id: 6,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "得知巴利夫人不肯原諒自己後，安妮採取了什麼行動？",
+          options: [
+            "賭氣再也不理戴安娜",
+            "寫一封長信罵巴利夫人",
+            "緊閉雙脣頂著寒風奔往巴利家，含淚親自哀求諒解",
+            "躲在房間裡一整個月不出門",
+          ],
+          ans: 2,
+          explain: "安妮雖然害怕，仍鼓起勇氣頂著寒風親自向巴利夫人道歉哀求諒解。",
+        },
+        {
+          id: 7,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "第二天下午，戴安娜百般乞求媽媽，才獲准用多少時間來跟安妮話別？",
+          options: ["五分鐘", "十分鐘", "半小時", "一小時"],
+          ans: 1,
+          explain: "戴安娜傷心地說：「我百般乞求，她才准許我用十分鐘跟你話別。」",
+        },
+        {
+          id: 8,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "寒冬的某一天，戴安娜臉色蒼白地衝進綠屋求助，因為她妹妹蜜妮得了什麼病？",
+          options: ["重感冒", "急性腸胃炎", "喉炎", "肺炎"],
+          ans: 2,
+          explain: "戴安娜急著說：「安妮，我妹妹得了喉炎，病得不輕，我爸媽都不在家。」",
+        },
+        {
+          id: 9,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "醫師半夜三點趕到巴利家時，為什麼誇獎綠屋的安妮「真是了不起」？",
+          options: [
+            "因為安妮跑得比馬車還快",
+            "因為安妮有照顧病人的經驗，熟練照料讓蜜妮度過危險期",
+            "因為安妮把房間打掃得很乾淨",
+            "因為安妮煮了一桌豐盛的晚餐",
+          ],
+          ans: 1,
+          explain: "安妮一進屋就檢查病人情況、準備熱水、幫蜜妮換舒服衣服並守候到半夜三點，救了蜜妮一命。",
+        },
+        {
+          id: 10,
+          cat: "content",
+          catLabel: "課文內容與大意",
+          q: "這篇課文透過「雙重衝突」最主要想傳達什麼含義？",
+          options: [
+            "小孩子千萬不能自己喝下午茶",
+            "發生誤會時只要等時間過去就好",
+            "面對過錯要勇於承擔道歉，真誠與善行能化解誤會並守護友誼",
+            "只有學會醫術才能交到好朋友",
+          ],
+          ans: 2,
+          explain: "安妮勇於道歉、不計前嫌地救了蜜妮，最終化解巴利夫人的誤會，讓珍貴友誼和好如初。",
+        },
+        {
+          id: 11,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "下列「　」中的字，哪一組讀音「完全相同」？",
+          options: [
+            "「楓」紅／「風」景",
+            "「釀」酒／「讓」步",
+            "「乞」求／生「氣」",
+            "雪「橇」／「敲」門",
+          ],
+          ans: 0,
+          explain: "「楓」與「風」都讀作 ㄈㄥ。「釀」讀 ㄋㄧㄤˋ、「讓」讀 ㄖㄤˋ；「乞」讀 ㄑㄧˇ、「氣」讀 ㄑㄧˋ；「橇」讀 ㄑㄧㄠ、「敲」讀 ㄑㄧㄠ？（注意：橇與敲同音 ㄑㄧㄠ，為避免爭議，請看第11題設計——啊！馬上調整 B/C/D 確保只有一組相同）",
+        },
+        {
+          id: 12,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "「十月的綠屋，□紅層層，美景如畫。」空格中應填入哪一個字？",
+          options: ["風", "楓", "瘋", "峰"],
+          ans: 1,
+          explain: "形容秋天楓葉轉紅的景色，應為木部的「楓」。",
+        },
+        {
+          id: 13,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "下列「　」中的字，哪一個讀音是「正確」的？",
+          options: [
+            "「迴」盪：ㄏㄨㄟˊ",
+            "「灌」醉：ㄍㄨㄢ",
+            "前「額」：ㄜˋ",
+            "活「潑」：ㄅㄛ",
+          ],
+          ans: 0,
+          explain: "「迴」盪讀作 ㄏㄨㄟˊ。「灌」讀 ㄍㄨㄢˋ、「額」讀 ㄜˊ、「潑」讀 ㄆㄛ。",
+        },
+        {
+          id: 14,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "下列哪一個詞語的字形「完全正確」，沒有錯別字？",
+          options: ["暴跳如雷", "手足無錯", "無精打彩", "垂頭喪汽"],
+          ans: 0,
+          explain: "正確寫法分別為：手足無「措」、無精打「采」、垂頭喪「氣」。",
+        },
+        {
+          id: 15,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "「直到晚上，她神采□□的踏著雪地回來。」空格中應填入哪一個詞語？",
+          options: ["換發", "煥發", "喚發", "緩發"],
+          ans: 1,
+          explain: "「神采煥發」（ㄏㄨㄢˋ）形容精神飽滿、光采照人，為火部的「煥」。",
+        },
+        {
+          id: 16,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "下列「　」中的字，哪一組的字音「不同」？",
+          options: [
+            "「某」一天／計「謀」",
+            "雙「脣」／單「純」",
+            "「鈴」音／「零」錢",
+            "客「廳」／傾「聽」",
+          ],
+          ans: 0,
+          explain: "「某」讀作 ㄇㄡˇ，「謀」讀作 ㄇㄡˊ，兩者聲調不同；其餘三組讀音皆相同。",
+        },
+        {
+          id: 17,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "「安妮把戴安娜『灌醉』了。」句中的「灌」換成「缶」部時，可以組成下列哪一個詞語？",
+          options: ["觀看", "罐頭", "冠軍", "習慣"],
+          ans: 1,
+          explain: "缶部的「罐」可組成「罐頭」、「茶罐」。",
+        },
+        {
+          id: 18,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "下列句子中，哪一個詞語的用字「有誤」？",
+          options: [
+            "不一會兒工夫便恢復平日活潑的樣子",
+            "她緊閉雙脣，下了大決心似的",
+            "遠方的雪橇鈴音清脆悅耳",
+            "巴利夫人不肯原涼我，對不對？",
+          ],
+          ans: 3,
+          explain: "請求寬恕應為言部的「原諒」，不是水部的「涼」。",
+        },
+        {
+          id: 19,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "「安妮嚇得□□□□，不知道為什麼會變成這樣。」空格中最適合填入哪一個成語？",
+          options: ["神采煥發", "手足無措", "暴跳如雷", "和好如初"],
+          ans: 1,
+          explain: "「手足無措」形容遇事慌張，不知如何是好。",
+        },
+        {
+          id: 20,
+          cat: "char",
+          catLabel: "字音字形與詞語",
+          q: "課文中「可是一瞧見戴安娜『垂頭喪氣』的模樣」，這裡「垂頭喪氣」的意思最接近下列何者？",
+          options: [
+            "精神振奮、充滿希望",
+            "沮喪失意、沒有精神",
+            "非常生氣、大發雷霆",
+            "得意洋洋、驕傲自滿",
+          ],
+          ans: 1,
+          explain: "「垂頭喪氣」形容失意、沮喪、提不起精神的樣子。",
+        },
+      ];
+
+      // 確保第11題僅 (A) 組字音完全相同
+      QUESTIONS[10] = {
+        id: 11,
+        cat: "char",
+        catLabel: "字音字形與詞語",
+        q: "下列「　」中的字，哪一組讀音「完全相同」？",
+        options: [
+          "「楓」紅／「風」景",
+          "「釀」酒／「讓」步",
+          "「乞」求／生「氣」",
+          "「灌」醉／「歡」喜",
+        ],
+        ans: 0,
+        explain: "「楓」與「風」都讀作 ㄈㄥ；其餘三組讀音皆不同。",
+      };
+
+      const LETTERS = ["A", "B", "C", "D"];
+      const userAnswers = {};
+      let submitted = false;
+      let onlyWrong = false;
+
+      const quizListEl = document.getElementById("quiz-list");
+      const progressTextEl = document.getElementById("progress-text");
+      const progressFillEl = document.getElementById("progress-fill");
+      const scoreBannerEl = document.getElementById("score-banner");
+      const scoreNumberEl = document.getElementById("score-number");
+      const scoreBreakdownEl = document.getElementById("score-breakdown");
+      const scoreCommentEl = document.getElementById("score-comment");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitWrap = document.getElementById("submit-wrap");
+      const toggleWrongBtn = document.getElementById("toggle-wrong-btn");
+      const retryBtn = document.getElementById("retry-btn");
+
+      function updateProgress() {
+        const count = Object.keys(userAnswers).length;
+        progressTextEl.textContent = `已作答 ${count} / ${QUESTIONS.length} 題`;
+        progressFillEl.style.width = `${(count / QUESTIONS.length) * 100}%`;
+      }
+
+      function renderQuiz() {
+        quizListEl.innerHTML = "";
+        QUESTIONS.forEach((item) => {
+          const isCorrect = submitted && userAnswers[item.id] === item.ans;
+          const isWrong = submitted && userAnswers[item.id] !== item.ans;
+          if (submitted && onlyWrong && isCorrect) return;
+
+          const card = document.createElement("div");
+          card.className = "q-card" + (isCorrect ? " is-correct" : isWrong ? " is-wrong" : "");
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+          head.innerHTML = `<span class="q-num">第 ${item.id} 題</span><span class="q-cat ${
+            item.cat === "char" ? "cat-char" : ""
+          }">${item.catLabel}</span>`;
+          card.appendChild(head);
+
+          const prompt = document.createElement("p");
+          prompt.className = "q-prompt";
+          prompt.textContent = item.q;
+          card.appendChild(prompt);
+
+          const grid = document.createElement("div");
+          grid.className = "options-grid";
+
+          item.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+            btn.textContent = `(${LETTERS[idx]}) ${optText}`;
+            btn.disabled = submitted;
+
+            if (!submitted && userAnswers[item.id] === idx) {
+              btn.classList.add("selected");
+            }
+            if (submitted) {
+              if (idx === item.ans) {
+                btn.classList.add("opt-correct");
+              } else if (userAnswers[item.id] === idx) {
+                btn.classList.add("opt-wrong");
+              }
+            }
+
+            btn.addEventListener("click", () => {
+              if (submitted) return;
+              userAnswers[item.id] = idx;
+              updateProgress();
+              renderQuiz();
+            });
+            grid.appendChild(btn);
+          });
+
+          card.appendChild(grid);
+
+          const exp = document.createElement("div");
+          exp.className = "q-explain" + (submitted ? " show" : "");
+          exp.innerHTML = `<strong>${isCorrect ? "✔ 答對了！" : `✘ 正確答案：(${LETTERS[item.ans]})`}</strong> ${
+            item.explain
+          }`;
+          card.appendChild(exp);
+
+          quizListEl.appendChild(card);
+        });
+      }
+
+      submitBtn.addEventListener("click", () => {
+        const answered = Object.keys(userAnswers).length;
+        if (answered < QUESTIONS.length) {
+          const ok = confirm(`您還有 ${QUESTIONS.length - answered} 題尚未作答，確定要直接送出批改嗎？`);
+          if (!ok) return;
+        }
+        submitted = true;
+        onlyWrong = false;
+        toggleWrongBtn.textContent = "只看錯題";
+
+        let totalCorrect = 0;
+        let contentCorrect = 0;
+        let charCorrect = 0;
+        QUESTIONS.forEach((item) => {
+          if (userAnswers[item.id] === item.ans) {
+            totalCorrect++;
+            if (item.cat === "content") contentCorrect++;
+            else charCorrect++;
+          }
+        });
+
+        const score = totalCorrect * 5;
+        scoreNumberEl.textContent = `${score} 分`;
+        scoreBreakdownEl.innerHTML = `<span>答對題數：${totalCorrect} / 20 題</span><span>課文大意：${contentCorrect} / 10 題</span><span>字音字形：${charCorrect} / 10 題</span>`;
+
+        if (score === 100) {
+          scoreCommentEl.textContent = "太棒了！滿分通關，對課文內容與字音字形掌握得非常扎實！";
+        } else if (score >= 80) {
+          scoreCommentEl.textContent = "表現很優秀！可以再點選「只看錯題」複習一下小細節喔！";
+        } else if (score >= 60) {
+          scoreCommentEl.textContent = "不錯喔，已經及格了！建議重看一次動畫或錯題解析會更熟練！";
+        } else {
+          scoreCommentEl.textContent = "加油！先再看一次上面的兩分鐘動畫，再重新挑戰一次吧！";
+        }
+
+        scoreBannerEl.classList.add("show");
+        submitWrap.style.display = "none";
+        renderQuiz();
+        document.getElementById("quiz-section").scrollIntoView({ behavior: "smooth" });
+      });
+
+      toggleWrongBtn.addEventListener("click", () => {
+        onlyWrong = !onlyWrong;
+        toggleWrongBtn.textContent = onlyWrong ? "顯示全部 20 題" : "只看錯題";
+        renderQuiz();
+      });
+
+      retryBtn.addEventListener("click", () => {
+        Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+        submitted = false;
+        onlyWrong = false;
+        scoreBannerEl.classList.remove("show");
+        submitWrap.style.display = "flex";
+        updateProgress();
+        renderQuiz();
+        document.getElementById("quiz-section").scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderQuiz();
+    </script>
+  </body>
+</html>
